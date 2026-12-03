@@ -1,0 +1,30 @@
+---
+// The Axion "A", redrawn as vector so it can be scaled to any size and outlined.
+interface Props { id?: string; variant?: "solid" | "outline"; class?: string }
+const { id = "mark", variant = "solid", class: cls = "" } = Astro.props;
+const top = "M297 3H430L272 197H140Z";
+const body = "M140 238H272L325 175L512 408H372L262 257L138 408H0Z";
+---
+<svg viewBox="0 0 512 411" class={cls} aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  {variant === "solid" ? (
+    <>
+      <defs>
+        <linearGradient id={`${id}-t`} x1="140" y1="197" x2="430" y2="3" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#0A5CF5" />
+          <stop offset="1" stop-color="#2397FF" />
+        </linearGradient>
+        <linearGradient id={`${id}-b`} x1="0" y1="408" x2="512" y2="240" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#0A45D8" />
+          <stop offset="1" stop-color="#061B58" />
+        </linearGradient>
+      </defs>
+      <path d={top} fill={`url(#${id}-t)`} />
+      <path d={body} fill={`url(#${id}-b)`} />
+    </>
+  ) : (
+    <>
+      <path d={top} fill="none" stroke="currentColor" stroke-width="1.25" vector-effect="non-scaling-stroke" />
+      <path d={body} fill="none" stroke="currentColor" stroke-width="1.25" vector-effect="non-scaling-stroke" />
+    </>
+  )}
+</svg>
