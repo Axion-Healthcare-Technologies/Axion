@@ -43,7 +43,48 @@ body {
 /* Scroll reveal start state. Only applied when JS is on, so no-JS visitors still see everything. */
 .js [data-reveal-item] { opacity: 0; transform: translateY(14px); }
 
+/* ---- Premium polish layer ---- */
+:root { --mx: 50%; --my: 50%; --scroll: 0; }
+body::before { /* fine film grain for tactile depth */
+  content: ""; position: fixed; inset: 0; z-index: 70; pointer-events: none; opacity: .035; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+#scroll-bar { position: fixed; inset: 0 0 auto 0; z-index: 80; height: 2px; transform-origin: 0 50%; transform: scaleX(var(--scroll));
+  background: linear-gradient(90deg, var(--color-accent), var(--color-bright)); box-shadow: 0 0 12px rgba(90,174,255,.7); }
+
+@keyframes float { 0%,100% { transform: translate3d(0,0,0) rotate(0deg); } 50% { transform: translate3d(0,-14px,0) rotate(.6deg); } }
+@keyframes drift { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(3%,-4%,0) scale(1.08); } }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(11,95,232,.45); } 100% { box-shadow: 0 0 0 18px rgba(11,95,232,0); } }
+@keyframes sheen { from { transform: translateX(-120%) skewX(-20deg); } to { transform: translateX(260%) skewX(-20deg); } }
+.float-slow { animation: float 9s ease-in-out infinite; will-change: transform; }
+.aurora { position: absolute; border-radius: 9999px; filter: blur(70px); opacity: .55; animation: drift 14s ease-in-out infinite; pointer-events: none; }
+
+/* Cursor-follow spotlight on cards (desktop pointers only) */
+[data-spot] { position: relative; isolation: isolate; }
+[data-spot]::after { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .35s;
+  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(90,174,255,.20), transparent 60%); pointer-events: none; }
+@media (hover: hover) { [data-spot]:hover::after { opacity: 1; } }
+
+/* Buttons: lift + sheen */
+a[class*="bg-accent"], a[class*="bg-marine"] { position: relative; overflow: hidden; transition: transform .35s cubic-bezier(.2,.7,.1,1), box-shadow .35s, background-color .3s; }
+a[class*="bg-accent"]::before, a[class*="bg-marine"]::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 40%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.28), transparent); transform: translateX(-120%) skewX(-20deg); pointer-events: none; }
+@media (hover: hover) {
+  a[class*="bg-accent"]:hover, a[class*="bg-marine"]:hover { transform: translateY(-2px); }
+  a[class*="bg-accent"]:hover::before, a[class*="bg-marine"]:hover::before { animation: sheen .8s ease; }
+}
+a[aria-label="Message us on WhatsApp"] { animation: pulse-ring 2.4s ease-out infinite; }
+
+/* Service rows + project cards */
+section ul.divide-y > li { transition: padding-left .45s cubic-bezier(.2,.7,.1,1), background-color .3s; }
+@media (hover: hover) { section ul.divide-y > li:hover { padding-left: 1rem; background: linear-gradient(90deg, rgba(11,95,232,.06), transparent 70%); } }
+article[data-spot] { transition: background-color .3s, transform .5s cubic-bezier(.2,.7,.1,1); }
+
+/* Headline gradient polish + mobile rhythm */
+.display { text-wrap: balance; }
+@media (max-width: 640px) { section h2.display { font-size: 2.35rem; line-height: 1.08; } }
+
 @media (prefers-reduced-motion: reduce) {
+  .float-slow, .aurora, a[aria-label="Message us on WhatsApp"] { animation: none; }
   html { scroll-behavior: auto; }
   .rise, .settle, .plate { animation: none; }
   .js [data-reveal-item] { opacity: 1; transform: none; }

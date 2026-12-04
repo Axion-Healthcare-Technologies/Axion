@@ -48,6 +48,7 @@ const ld = {
   </head>
   <body>
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-white focus:px-4 focus:py-2">Skip to content</a>
+    <div id="scroll-bar" aria-hidden="true"></div>
     <slot />
     <script is:inline>
       // Fail-safe: if the reveal animation ever fails to start, show the content anyway after 2.5s.
@@ -67,6 +68,24 @@ const ld = {
     </script>
     <script>
       import Lenis from "lenis";
+      // Scroll progress, hero parallax, and cursor spotlight. One passive listener each, rAF-throttled.
+      let tick = false;
+      const onScroll = () => {
+        if (tick) return; tick = true;
+        requestAnimationFrame(() => {
+          const max = document.documentElement.scrollHeight - innerHeight;
+          document.documentElement.style.setProperty("--scroll", String(max > 0 ? Math.min(scrollY / max, 1) : 0));
+          const par = document.querySelector<HTMLElement>("[data-parallax]");
+          if (par && scrollY < innerHeight * 1.2) par.style.translate = `0 ${scrollY * -0.08}px`;
+          tick = false;
+        });
+      };
+      addEventListener("scroll", onScroll, { passive: true }); onScroll();
+      document.addEventListener("pointermove", (e) => {
+        const el = (e.target as HTMLElement | null)?.closest<HTMLElement>("[data-spot]");
+        if (!el) return; const r = el.getBoundingClientRect();
+        el.style.setProperty("--mx", `${e.clientX - r.left}px`); el.style.setProperty("--my", `${e.clientY - r.top}px`);
+      }, { passive: true });
       // Smooth scrolling (skipped for reduced-motion). Lenis leaves native touch scrolling alone, so phones stay fast.
       const w = window as unknown as { __lenis?: Lenis };
       if (!w.__lenis && !matchMedia("(prefers-reduced-motion: reduce)").matches) {

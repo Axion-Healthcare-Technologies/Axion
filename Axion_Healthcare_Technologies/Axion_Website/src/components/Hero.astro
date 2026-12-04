@@ -6,10 +6,12 @@ const { hero } = site;
 ---
 <section class="relative isolate overflow-hidden">
   <!-- Atmosphere + the oversized mark, with an outlined echo behind it for depth -->
+  <div aria-hidden="true" class="aurora -z-20 right-[-10%] top-[-10%] h-[28rem] w-[28rem] bg-[#9CC8FF]"></div>
+  <div aria-hidden="true" class="aurora -z-20 bottom-[-20%] left-[-8%] h-[22rem] w-[22rem] bg-[#D6E6FF]" style="animation-delay:-6s"></div>
   <div aria-hidden="true" class="absolute inset-0 -z-20" style="background: radial-gradient(55% 75% at 80% 38%, #E3EDFF 0%, rgba(227,237,255,0) 70%);"></div>
-  <div aria-hidden="true" class="plate pointer-events-none absolute -right-[34%] top-[4%] -z-10 w-[120%] opacity-30 sm:-right-[8%] sm:top-[3%] sm:w-[62%] sm:opacity-100 lg:-right-[4%] lg:w-[54%]">
+  <div aria-hidden="true" data-parallax class="plate pointer-events-none absolute -right-[34%] top-[4%] -z-10 w-[120%] opacity-30 sm:-right-[8%] sm:top-[3%] sm:w-[62%] sm:opacity-100 lg:-right-[4%] lg:w-[54%]">
     <Mark id="hero-echo" variant="outline" class="absolute left-[6%] top-[10%] w-full text-accent/35" />
-    <Mark id="hero" class="relative w-full drop-shadow-[0_40px_60px_rgba(6,26,68,.18)]" />
+    <Mark id="hero" class="float-slow relative w-full drop-shadow-[0_40px_60px_rgba(6,26,68,.18)]" />
   </div>
 
   <div class="mx-auto max-w-7xl px-5 pb-16 pt-14 sm:px-8 sm:pb-24 sm:pt-24">

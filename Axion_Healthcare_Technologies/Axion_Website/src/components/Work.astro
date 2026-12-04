@@ -12,7 +12,7 @@ const { work, projects } = site;
     <!-- One framed grid; 1px gaps over a line-coloured base draw the dividers -->
     <div data-reveal-item class="mt-14 grid gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-2">
       {projects.map((p) => (
-        <article class="group flex flex-col bg-white p-8 transition-colors duration-300 hover:bg-ice/60 sm:p-12">
+        <article data-spot class="group flex flex-col bg-white p-8 transition-colors duration-300 hover:bg-ice/60 sm:p-12">
           <h3 class="display text-2xl sm:text-[1.9rem]">{p.name}</h3>
           <p class="mt-4 max-w-md text-[15px] leading-relaxed text-mute">{p.desc}</p>
           <ul class="mt-6 flex flex-wrap gap-2">{p.tags.map((t) => <li class="rounded bg-ice px-2.5 py-1 text-xs font-medium text-ink/75">{t}</li>)}</ul>
