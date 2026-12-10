@@ -1,5 +1,6 @@
 ---
 import Logo from "./Logo.astro";
+import Mark from "./Mark.astro";
 import { site, contactHref } from "../data/site";
 const c = site.contact;
 const socials = [
@@ -7,7 +8,8 @@ const socials = [
   { label: "Facebook", href: site.social.facebook, path: "M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.97.93-1.97 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.62 23.1 24 18.1 24 12.07z" },
 ].filter((s) => s.href);
 ---
-<footer class="bg-paper">
+<footer class="relative isolate overflow-hidden bg-paper">
+  <Mark id="foot" variant="outline" class="pointer-events-none absolute -bottom-[18%] -right-[6%] -z-10 w-[46%] max-w-[560px] text-accent/20" />
   <div class="mx-auto grid max-w-7xl gap-12 px-5 pb-12 pt-16 sm:px-8 md:grid-cols-[1.3fr_1fr_1fr] md:gap-16">
     <div>
       <Logo size="h-10" text="text-[1.7rem]" sub="text-[11px]" />
