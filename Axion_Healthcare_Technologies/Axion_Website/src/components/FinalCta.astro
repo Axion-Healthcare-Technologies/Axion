@@ -1,14 +1,14 @@
 ---
 import Reveal from "./Reveal";
 import ContactButton from "./ContactButton.astro";
-import Mark from "./Mark.astro";
+import Slant from "./Slant.astro";
 import { site, contactHref } from "../data/site";
 interface Props { content?: { heading: string; text: string; button: string; emailPrefix: string } }
 const { content = site.cta } = Astro.props;
 ---
 <section id="contact" class="on-dark cut-top relative isolate overflow-hidden bg-marine text-white">
   <div aria-hidden="true" class="absolute inset-0 -z-10" style="background: radial-gradient(60% 90% at 100% 0%, rgba(11,95,232,.5), transparent 65%);"></div>
-  <Mark id="cta" variant="outline" class="pointer-events-none absolute -bottom-[12%] -right-[8%] -z-10 w-[70%] max-w-[820px] text-bright/30" />
+  <Slant class="pointer-events-none absolute inset-y-0 right-0 -z-10 w-[60%] text-bright/25" count={16} />
   <div class="mx-auto max-w-7xl px-5 pb-24 pt-32 sm:px-8 sm:pb-32 sm:pt-44">
     <Reveal client:visible>
       <h2 data-reveal-item class="display max-w-3xl text-4xl text-white sm:text-[4.25rem]">{content.heading}</h2>

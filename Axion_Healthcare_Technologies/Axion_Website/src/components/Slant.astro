@@ -1,0 +1,19 @@
+---
+// Abstract motif: parallel hairlines at the angle of the Axion mark's cut. Decorative, not a logo.
+interface Props { class?: string; count?: number }
+const { class: cls = "", count = 14 } = Astro.props;
+const lines = Array.from({ length: count }, (_, i) => i);
+---
+<svg viewBox="0 0 600 400" class={cls} aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="slant-fade" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0" />
+      <stop offset=".55" stop-color="#fff" stop-opacity=".9" />
+      <stop offset="1" stop-color="#fff" stop-opacity="1" />
+    </linearGradient>
+    <mask id="slant-mask"><rect width="600" height="400" fill="url(#slant-fade)" /></mask>
+  </defs>
+  <g mask="url(#slant-mask)" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke" fill="none">
+    {lines.map((i) => <path d={`M${-120 + i * 52} 420 L${170 + i * 52} -20`} vector-effect="non-scaling-stroke" opacity={0.35 + (i / count) * 0.65} />)}
+  </g>
+</svg>

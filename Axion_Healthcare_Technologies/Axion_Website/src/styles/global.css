@@ -211,3 +211,39 @@ ol > li[data-reveal-item] > span.display { font-size: 1rem; letter-spacing: .18e
 /* Footer: formal top rule */
 footer { border-top: 1px solid var(--color-line); }
 footer a[aria-label] { border-radius: .375rem; }
+
+/* ================= AUDIT FIXES ================= */
+/* Cleaner hero atmosphere: no blurry blobs */
+.aurora { display: none; }
+
+/* Eyebrow labels: small caps-style tracking reads as premium */
+#featured p.text-bright, #featured h3.text-sm, .on-dark h2.text-sm {
+  text-transform: uppercase; letter-spacing: .16em; font-size: .72rem; font-weight: 600; color: var(--color-bright);
+}
+#featured h3.text-sm { color: rgba(255,255,255,.72); }
+#featured dl dt.text-sm, #featured dl dt { letter-spacing: .04em; }
+
+/* Legibility on dark: lift faint greys */
+.on-dark .text-white\/55 { color: rgba(255,255,255,.72); }
+.on-dark .text-white\/60 { color: rgba(255,255,255,.76); }
+.on-dark .text-white\/65 { color: rgba(255,255,255,.8); }
+.on-dark .text-white\/70 { color: rgba(255,255,255,.84); }
+
+/* Hero proof strip: reads as a credential line */
+.settle.group { letter-spacing: .01em; }
+.settle.group > span:first-child { text-transform: uppercase; letter-spacing: .14em; font-size: .7rem; }
+.settle.group:hover > span:last-child { color: var(--color-accent); }
+
+/* One radius system: 6px frames, 4px chips, 6px buttons */
+article[data-spot] ul li, #featured ul li.rounded { border-radius: 4px; }
+.rounded-lg, .rounded-xl { border-radius: .5rem; }
+section dl > div[data-reveal-item], .mx-auto > div[data-reveal-item].grid.overflow-hidden { border-radius: .5rem; }
+
+/* Even rhythm: tighter, consistent section padding on large screens */
+@media (min-width: 1024px) { main > section:not(:first-child) > div:first-child, main > section.mx-auto { scroll-margin-top: 5rem; } }
+
+/* Heading rule: don't double up with sticky/dark layouts */
+.lg\:sticky::before { margin-bottom: 1.3rem; }
+
+/* Focus + selection polish */
+:focus-visible { outline-width: 2px; outline-offset: 4px; }

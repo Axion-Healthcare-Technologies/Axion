@@ -1,26 +1,17 @@
 ---
 import ContactButton from "./ContactButton.astro";
-import Mark from "./Mark.astro";
+import Slant from "./Slant.astro";
 import { site } from "../data/site";
 const { hero } = site;
 ---
 <section class="relative isolate overflow-hidden">
   <!-- Atmosphere + the oversized mark, with an outlined echo behind it for depth -->
-  <div aria-hidden="true" class="aurora -z-20 right-[-10%] top-[-10%] h-[28rem] w-[28rem] bg-[#9CC8FF]"></div>
-  <div aria-hidden="true" class="aurora -z-20 bottom-[-20%] left-[-8%] h-[22rem] w-[22rem] bg-[#D6E6FF]" style="animation-delay:-6s"></div>
   <div aria-hidden="true" class="absolute inset-0 -z-10 opacity-60 sm:opacity-100" style="background-image: radial-gradient(rgba(11,95,232,.22) 1px, transparent 1.2px); background-size: 26px 26px; -webkit-mask-image: radial-gradient(60% 70% at 85% 30%, #000 0%, transparent 75%); mask-image: radial-gradient(60% 70% at 85% 30%, #000 0%, transparent 75%);"></div>
   <div aria-hidden="true" class="absolute inset-0 -z-20" style="background: radial-gradient(55% 75% at 80% 38%, #E3EDFF 0%, rgba(227,237,255,0) 70%);"></div>
 
-  <!-- Architectural backdrop: outlined mark, fine rings and crosshair rules (decorative, static) -->
-  <div aria-hidden="true" data-parallax class="pointer-events-none absolute right-[-8%] top-1/2 -z-10 hidden h-[36rem] w-[36rem] -translate-y-1/2 lg:block xl:right-[1%] xl:h-[42rem] xl:w-[42rem]">
-    <div class="absolute inset-0 rounded-full border border-ink/[.07]"></div>
-    <div class="absolute inset-[12%] rounded-full border border-ink/[.07]"></div>
-    <div class="absolute inset-[24%] rounded-full border border-accent/20"></div>
-    <div class="absolute left-0 right-0 top-1/2 h-px bg-ink/[.07]"></div>
-    <div class="absolute bottom-0 left-1/2 top-0 w-px bg-ink/[.07]"></div>
-    <div class="absolute inset-[27%] grid place-items-center rounded-2xl border border-line bg-white/80 shadow-[0_30px_70px_-40px_rgba(6,26,68,.45)] backdrop-blur-sm">
-      <Mark id="hero" class="w-[56%]" />
-    </div>
+  <!-- Abstract backdrop: slanted hairlines (decorative) -->
+  <div aria-hidden="true" data-parallax class="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-[58%] lg:block">
+    <Slant class="h-full w-full text-accent/25" count={16} />
   </div>
 
   <div class="mx-auto max-w-7xl px-5 pb-16 pt-14 sm:px-8 sm:pb-24 sm:pt-24">

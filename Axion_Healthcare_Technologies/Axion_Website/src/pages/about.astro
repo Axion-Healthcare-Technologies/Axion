@@ -5,7 +5,7 @@ import Footer from "../components/Footer.astro";
 import Reveal from "../components/Reveal";
 import FinalCta from "../components/FinalCta.astro";
 import ContactButton from "../components/ContactButton.astro";
-import Mark from "../components/Mark.astro";
+import Slant from "../components/Slant.astro";
 import { site } from "../data/site";
 const a = site.about;
 ---
@@ -13,8 +13,8 @@ const a = site.about;
   <Header />
   <main id="main">
     <section class="relative isolate overflow-hidden">
-      <div aria-hidden="true" class="plate pointer-events-none absolute -right-[30%] top-0 -z-10 w-[110%] opacity-25 sm:-right-[10%] sm:w-[50%] sm:opacity-60">
-        <Mark id="about" variant="outline" class="w-full text-accent/40" />
+      <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 -z-10 w-full opacity-40 sm:w-[55%] sm:opacity-100">
+        <Slant class="h-full w-full text-accent/25" count={16} />
       </div>
       <div class="mx-auto max-w-7xl px-5 pb-20 pt-14 sm:px-8 sm:pb-28 sm:pt-24">
         <h1 class="display text-[clamp(2.6rem,7vw,6rem)] leading-[0.98]">
