@@ -247,3 +247,19 @@ section dl > div[data-reveal-item], .mx-auto > div[data-reveal-item].grid.overfl
 
 /* Focus + selection polish */
 :focus-visible { outline-width: 2px; outline-offset: 4px; }
+
+/* ================= DARK VIDEO HERO ================= */
+.hero-dark h1 { color: #fff; }
+.hero-dark h1 > span:last-child .rise { color: var(--color-bright); }
+.hero-dark p.text-mute { color: rgba(255,255,255,.84); }
+.hero-dark a.underline { color: #fff; text-decoration-color: rgba(255,255,255,.4); }
+.hero-dark a.underline:hover { color: var(--color-bright); text-decoration-color: var(--color-bright); }
+.hero-dark a.group { border-top-color: rgba(255,255,255,.22); }
+.hero-dark a.group > span:first-child { color: var(--color-bright); }
+.hero-dark a.group > span:first-child > span { background: var(--color-bright); }
+.hero-dark a.group > span:last-child { color: rgba(255,255,255,.78); }
+.hero-dark a.group:hover > span:last-child { color: #fff; }
+.hero-dark :focus-visible { outline-color: var(--color-bright); }
+/* The next dark section slides under the hero's bottom edge so its slanted top reveals the video, not a light wedge */
+#featured { margin-top: calc(-1 * clamp(2.5rem, 6vw, 5.5rem)); }
+@media (prefers-reduced-motion: reduce) { .hero-video { display: none; } }

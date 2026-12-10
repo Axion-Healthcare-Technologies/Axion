@@ -1,20 +1,20 @@
 ---
 import ContactButton from "./ContactButton.astro";
-import Slant from "./Slant.astro";
-import { site } from "../data/site";
+import { site, media } from "../data/site";
 const { hero } = site;
+const v = media.heroVideo;
 ---
-<section class="relative isolate overflow-hidden">
-  <!-- Atmosphere + the oversized mark, with an outlined echo behind it for depth -->
-  <div aria-hidden="true" class="absolute inset-0 -z-10 opacity-60 sm:opacity-100" style="background-image: radial-gradient(rgba(11,95,232,.22) 1px, transparent 1.2px); background-size: 26px 26px; -webkit-mask-image: radial-gradient(60% 70% at 85% 30%, #000 0%, transparent 75%); mask-image: radial-gradient(60% 70% at 85% 30%, #000 0%, transparent 75%);"></div>
-  <div aria-hidden="true" class="absolute inset-0 -z-20" style="background: radial-gradient(55% 75% at 80% 38%, #E3EDFF 0%, rgba(227,237,255,0) 70%);"></div>
+<section class="on-dark hero-dark relative isolate flex min-h-[calc(100svh-4.5rem)] flex-col justify-center overflow-hidden bg-marine text-white" style={`background-image:url(${v.poster});background-size:cover;background-position:center;`}>
+  <!-- Background video: muted, looped, paused when off-screen; poster shows until it plays -->
+  <video data-hero-video class="hero-video absolute inset-0 -z-20 h-full w-full object-cover opacity-0 transition-opacity duration-[1400ms]" autoplay muted loop playsinline preload="metadata" poster={v.poster} aria-hidden="true" tabindex="-1">
+    <source src={v.webm} type="video/webm" />
+    <source src={v.mp4} type="video/mp4" />
+    <source src={v.original} type="video/mp4" />
+  </video>
+  <!-- Legibility: navy veil, left-weighted so the headline always reads -->
+  <div aria-hidden="true" class="absolute inset-0 -z-10" style="background: linear-gradient(90deg, rgba(6,26,68,.92) 0%, rgba(6,26,68,.78) 45%, rgba(6,26,68,.5) 100%), linear-gradient(0deg, rgba(6,26,68,.85) 0%, transparent 35%);"></div>
 
-  <!-- Abstract backdrop: slanted hairlines (decorative) -->
-  <div aria-hidden="true" data-parallax class="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-[58%] lg:block">
-    <Slant class="h-full w-full text-accent/25" count={16} />
-  </div>
-
-  <div class="mx-auto max-w-7xl px-5 pb-16 pt-14 sm:px-8 sm:pb-24 sm:pt-24">
+  <div class="mx-auto w-full max-w-7xl px-5 pb-32 pt-14 sm:px-8 sm:pb-44 sm:pt-24">
     <h1 class="display text-[clamp(2.9rem,7.4vw,6.4rem)] leading-[0.98]">
       {hero.lines.map((l, i) => (
         <span class="block overflow-hidden pb-[0.1em]"><span class="rise block" style={`animation-delay:${i * 120}ms`}>{l}</span></span>
@@ -22,7 +22,7 @@ const { hero } = site;
     </h1>
     <p class="settle mt-9 max-w-[34rem] text-lg leading-relaxed text-mute sm:text-xl">{hero.text}</p>
     <div class="settle mt-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
-      <ContactButton label={hero.primary} />
+      <ContactButton variant="light" label={hero.primary} />
       <a href="#solutions" class="text-[15px] font-semibold underline decoration-ink/25 underline-offset-[10px] transition-colors hover:text-accent hover:decoration-accent">{hero.secondary}</a>
     </div>
 
@@ -32,3 +32,17 @@ const { hero } = site;
     </a>
   </div>
 </section>
+
+<script>
+  // Start playback reliably, fade in once frames are ready, pause when the hero leaves the screen.
+  document.addEventListener("astro:page-load", () => {
+    const v = document.querySelector<HTMLVideoElement>("[data-hero-video]");
+    if (!v) return;
+    v.muted = true;
+    const ready = () => { v.style.opacity = "1"; };
+    if (v.readyState >= 3) ready(); else v.addEventListener("canplay", ready, { once: true });
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { v.pause(); v.remove(); return; }
+    v.play().catch(() => {});
+    new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: 0.05 }).observe(v);
+  });
+</script>

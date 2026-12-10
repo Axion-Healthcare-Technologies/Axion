@@ -1,6 +1,18 @@
 // ONE place to edit everything: text, links, contact details, solutions. Save and the site updates.
 // Anything marked TODO is a placeholder: replace it with Axion's real details before launch.
 
+// Hosted media. Swap a link here and the site updates. Cloudinary transforms keep the video light.
+const cdn = "https://res.cloudinary.com/ep4c3c9h/video/upload";
+const heroVideoPath = "v1796932273/Axion_Healthcare_Technologies_BG_Video";
+export const media = {
+  heroVideo: {
+    webm: `${cdn}/w_1920,c_limit,q_auto,vc_vp9/${heroVideoPath}.webm`,
+    mp4: `${cdn}/w_1920,c_limit,q_auto,vc_h264/${heroVideoPath}.mp4`,
+    original: `${cdn}/${heroVideoPath}.mp4`, // untouched fallback
+    poster: `${cdn}/so_0,w_1600,c_limit,q_auto,f_jpg/${heroVideoPath}.jpg`,
+  },
+};
+
 export const site = {
   brand: "Axion Healthcare Technologies",
   short: "Axion",
