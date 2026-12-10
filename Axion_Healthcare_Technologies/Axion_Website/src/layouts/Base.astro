@@ -86,17 +86,6 @@ const ld = {
         if (!el) return; const r = el.getBoundingClientRect();
         el.style.setProperty("--mx", `${e.clientX - r.left}px`); el.style.setProperty("--my", `${e.clientY - r.top}px`);
       }, { passive: true });
-      // Magnetic buttons (fine pointers only)
-      if (matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        document.addEventListener("pointermove", (e) => {
-          const b = (e.target as HTMLElement | null)?.closest<HTMLElement>('a[class*="bg-accent"], a[class*="bg-marine"], a[class*="bg-white"]');
-          document.querySelectorAll<HTMLElement>("[data-mag]").forEach((x) => { if (x !== b) { x.style.translate = ""; x.removeAttribute("data-mag"); } });
-          if (!b || b.getAttribute("aria-label") === "Message us on WhatsApp") return;
-          const r = b.getBoundingClientRect();
-          b.setAttribute("data-mag", "");
-          b.style.translate = `${((e.clientX - r.left) / r.width - 0.5) * 8}px ${((e.clientY - r.top) / r.height - 0.5) * 6}px`;
-        }, { passive: true });
-      }
       // Smooth scrolling (skipped for reduced-motion). Lenis leaves native touch scrolling alone, so phones stay fast.
       const w = window as unknown as { __lenis?: Lenis };
       if (!w.__lenis && !matchMedia("(prefers-reduced-motion: reduce)").matches) {

@@ -155,3 +155,59 @@ ol > li[data-reveal-item] > span.display { font-size: 2.6rem; line-height: 1; ba
 footer a[aria-label] { border-radius: .7rem; }
 
 @media (prefers-reduced-motion: reduce) { .orbit, section h1 > span:last-child .rise { animation: none; } }
+
+/* ================= CORPORATE REFINEMENT (overrides the layer above) ================= */
+body::before { opacity: .018; }
+.aurora { opacity: .28; animation: none; }
+.float-slow { animation: none; }
+a[aria-label="Message us on WhatsApp"] { animation: none; }
+a[class*="bg-accent"]::before, a[class*="bg-marine"]::before { display: none; }
+
+/* Typography: calm, authoritative */
+.display { font-weight: 400; letter-spacing: -0.02em; }
+section h1 > span:last-child .rise { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--color-accent); animation: rise 1s cubic-bezier(.2,.7,.1,1) both; }
+section:not(.on-dark) h2.display, .on-dark h2.display { background: none; -webkit-background-clip: border-box; background-clip: border-box; }
+section:not(.on-dark) h2.display { color: var(--color-ink); }
+.on-dark h2.display { color: #fff; }
+#featured dl dd.display { background: none; color: #fff; -webkit-background-clip: border-box; background-clip: border-box; }
+section h2.display::before { content: ""; display: block; width: 3.25rem; height: 2px; margin-bottom: 1.6rem; background: var(--color-accent); }
+.on-dark h2.display::before { background: var(--color-bright); }
+
+/* Buttons: solid, squared, confident */
+a[class*="bg-accent"], a[class*="bg-marine"], a[class*="bg-white"] { border-radius: .375rem; letter-spacing: .005em; }
+a[class*="bg-accent"], a[class*="bg-marine"] { box-shadow: 0 1px 2px rgba(6,26,68,.25), 0 10px 22px -14px rgba(6,26,68,.6); }
+a[class*="bg-accent"]:hover { box-shadow: 0 1px 2px rgba(6,26,68,.3), 0 14px 26px -14px rgba(6,26,68,.7); }
+
+/* Header: crisp white bar with a hairline */
+[data-site-header][data-scrolled="true"] { background: rgba(255,255,255,.92); box-shadow: 0 1px 0 var(--color-line), 0 14px 30px -26px rgba(6,26,68,.35); backdrop-filter: saturate(1.4) blur(14px); }
+[data-site-header] nav a:not([class*="bg-marine"])::after { background: var(--color-accent); height: 2px; }
+
+/* Services: tabular index, quiet hover */
+section ul.divide-y > li { border-radius: 0; }
+section ul.divide-y > li > h3.display::before { font-weight: 600; letter-spacing: .2em; color: var(--color-mute); }
+@media (hover: hover) { section ul.divide-y > li:hover { padding-left: .75rem; background: linear-gradient(90deg, rgba(11,95,232,.045), transparent 65%); } }
+
+/* Work cards: flat, ruled, precise */
+.mx-auto > div[data-reveal-item].grid.overflow-hidden { border-radius: .5rem; box-shadow: 0 24px 50px -40px rgba(6,26,68,.5); }
+article[data-spot]::before { background: var(--color-accent); height: 2px; }
+article[data-spot] ul li { border-radius: .25rem; border: 1px solid var(--color-line); background: var(--color-paper) !important; color: var(--color-ink); letter-spacing: .01em; }
+
+/* Why: ruled editorial cards */
+section dl > div[data-reveal-item] { border-radius: .5rem; border: 1px solid var(--color-line); border-top: 2px solid var(--color-marine); background: #fff; box-shadow: 0 18px 40px -34px rgba(6,26,68,.45); padding: 1.9rem 1.75rem 2rem; }
+section dl > div[data-reveal-item]::before { display: none; }
+@media (hover: hover) { section dl > div[data-reveal-item]:hover { transform: none; border-top-color: var(--color-accent); box-shadow: 0 26px 50px -32px rgba(6,26,68,.5); } }
+
+/* Process: clean timeline */
+ol > li[data-reveal-item] { background: none; border-top: 1px solid var(--color-ink) !important; }
+ol > li[data-reveal-item]::before { box-shadow: none; background: var(--color-ink); width: .625rem; height: .625rem; border-radius: 0; rotate: 45deg; top: -5.5px; }
+ol > li[data-reveal-item] > span.display { font-size: 1rem; letter-spacing: .18em; font-family: var(--font-sans); font-weight: 600; background: none; color: var(--color-accent); -webkit-background-clip: border-box; background-clip: border-box; }
+
+/* Dark sections: sober blueprint */
+.on-dark::before { opacity: .55; }
+#featured a.group { border-radius: .5rem; box-shadow: 0 40px 90px -50px rgba(0,0,0,.8); }
+@media (hover: hover) { #featured a.group:hover { box-shadow: 0 50px 100px -45px rgba(0,0,0,.9); } }
+#featured ul li.rounded { border-radius: .25rem; }
+
+/* Footer: formal top rule */
+footer { border-top: 1px solid var(--color-line); }
+footer a[aria-label] { border-radius: .375rem; }
