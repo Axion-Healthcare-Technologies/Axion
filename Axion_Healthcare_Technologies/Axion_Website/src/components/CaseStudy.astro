@@ -34,13 +34,13 @@ const m = c.mock;
         </span>
 
         <!-- Desktop -->
-        <div class="relative mx-auto max-w-[920px] overflow-hidden rounded-t-lg border border-white/20 bg-white shadow-[0_30px_80px_-20px_rgba(0,0,0,.6)] transition-transform duration-500 group-hover:-translate-y-2">
+        <div class="relative mx-auto max-w-[1000px] overflow-hidden rounded-t-lg border border-white/20 bg-white shadow-[0_30px_80px_-20px_rgba(0,0,0,.6)] transition-transform duration-500 group-hover:-translate-y-2">
           <div class="flex items-center gap-3 border-b border-ink/10 bg-[#EEF1F5] px-4 py-2.5">
             <span class="flex gap-1.5" aria-hidden="true"><i class="h-2.5 w-2.5 rounded-full bg-[#FF5F57]"></i><i class="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]"></i><i class="h-2.5 w-2.5 rounded-full bg-[#28C840]"></i></span>
             <span class="min-w-0 flex-1 truncate rounded-md bg-white px-3 py-1 text-center text-[11px] text-ink/60">{c.domain}</span>
           </div>
           {c.image ? (
-            <img src={c.image} alt={c.imageAlt} loading="lazy" decoding="async" class="block w-full" />
+            <img src={c.image} alt={c.imageAlt} width="1800" height={925} loading="lazy" decoding="async" class="block w-full" />
           ) : (
             <div class="text-[#0B2F31]" aria-hidden="true">
               <div class="bg-[#0B5B5E] px-4 py-1.5 text-center text-[9px] text-white sm:text-[11px]">{m.bar}</div>
@@ -72,8 +72,8 @@ const m = c.mock;
           )}
         </div>
 
-        <!-- Phone -->
-        <div class="absolute bottom-0 right-4 z-10 w-[104px] translate-y-8 sm:right-14 sm:w-[190px] sm:translate-y-10 lg:right-24 lg:w-[210px]">
+        <!-- Phone (only with a real screenshot) -->
+        {c.mobileImage && (<div class="absolute bottom-0 right-4 z-10 w-[104px] translate-y-8 sm:right-14 sm:w-[190px] sm:translate-y-10 lg:right-24 lg:w-[210px]">
           <div class="overflow-hidden rounded-[22px] border-[5px] border-[#0a0f1a] bg-white shadow-[0_30px_60px_-15px_rgba(0,0,0,.7)] sm:rounded-[34px] sm:border-[7px]">
             {c.mobileImage ? (
               <img src={c.mobileImage} alt={c.mobileAlt} loading="lazy" decoding="async" class="block w-full" />
@@ -91,7 +91,8 @@ const m = c.mock;
               </div>
             )}
           </div>
-        </div>
+        </div>)}
+        <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-28 bg-gradient-to-t from-marine/90 to-transparent"></div>
       </a>
 
       <!-- Facts + what shipped -->

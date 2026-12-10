@@ -84,7 +84,7 @@ export const site = {
     domain: "osmanidentalaid.com",
     visit: "View live website",
     cta: "Start your clinic's project",
-    image: "", // OPTIONAL: real desktop screenshot in /public (e.g. "/osmani-desktop.jpg"). Empty = built-in preview.
+    image: "/osmani-desktop.webp", // real desktop screenshot in /public. Empty = built-in preview.
     mobileImage: "", // OPTIONAL: real phone screenshot in /public (e.g. "/osmani-mobile.jpg").
     imageAlt: "Osmani Dental Aid website on desktop",
     mobileAlt: "Osmani Dental Aid website on mobile",
