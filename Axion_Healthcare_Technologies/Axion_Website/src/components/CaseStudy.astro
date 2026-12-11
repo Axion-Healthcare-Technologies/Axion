@@ -1,5 +1,4 @@
 ---
-import Reveal from "./Reveal";
 import { site, contactHref } from "../data/site";
 const c = site.caseStudy;
 const m = c.mock;
@@ -7,7 +6,7 @@ const m = c.mock;
 <section id="featured" class="on-dark cut-top relative isolate overflow-hidden bg-marine text-white">
   <div aria-hidden="true" class="absolute inset-0 -z-10" style="background: radial-gradient(70% 55% at 85% 12%, rgba(11,95,232,.38), transparent 65%), radial-gradient(60% 50% at 0% 100%, rgba(11,91,94,.35), transparent 70%);"></div>
   <div class="mx-auto max-w-7xl px-5 pb-24 pt-32 sm:px-8 sm:pb-32 sm:pt-44">
-    <Reveal client:visible>
+    <div data-reveal-group>
       <div data-reveal-item class="grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
         <div>
           <p class="text-sm font-medium text-bright">{c.label}</p>
@@ -130,6 +129,6 @@ const m = c.mock;
           </div>
         </div>
       </div>
-    </Reveal>
+    </div>
   </div>
 </section>

@@ -1,5 +1,4 @@
 ---
-import Reveal from "./Reveal";
 import ContactButton from "./ContactButton.astro";
 import Slant from "./Slant.astro";
 import { site, contactHref } from "../data/site";
@@ -10,13 +9,13 @@ const { content = site.cta } = Astro.props;
   <div aria-hidden="true" class="absolute inset-0 -z-10" style="background: radial-gradient(60% 90% at 100% 0%, rgba(11,95,232,.5), transparent 65%);"></div>
   <Slant class="pointer-events-none absolute inset-y-0 right-0 -z-10 w-[60%] text-bright/25" count={16} />
   <div class="mx-auto max-w-7xl px-5 pb-24 pt-32 sm:px-8 sm:pb-32 sm:pt-44">
-    <Reveal client:visible>
+    <div data-reveal-group>
       <h2 data-reveal-item class="display max-w-3xl text-4xl text-white sm:text-[4.25rem]">{content.heading}</h2>
       <p data-reveal-item class="mt-7 max-w-lg text-lg leading-relaxed text-white/70">{content.text}</p>
       <div data-reveal-item class="mt-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8">
         <ContactButton variant="light" label={content.button} />
         <p class="text-sm text-white/65 [overflow-wrap:anywhere]">{content.emailPrefix} <a href={contactHref} class="font-semibold text-white underline decoration-white/35 underline-offset-4 transition-colors hover:decoration-white">{site.contact.email}</a></p>
       </div>
-    </Reveal>
+    </div>
   </div>
 </section>

@@ -6,9 +6,7 @@ const cdn = "https://res.cloudinary.com/ep4c3c9h/video/upload";
 const heroVideoPath = "v1796932273/Axion_Healthcare_Technologies_BG_Video";
 export const media = {
   heroVideo: {
-    webm: `${cdn}/w_1920,c_limit,q_auto,vc_vp9/${heroVideoPath}.webm`,
-    mp4: `${cdn}/w_1920,c_limit,q_auto,vc_h264/${heroVideoPath}.mp4`,
-    original: `${cdn}/${heroVideoPath}.mp4`, // untouched fallback
+    src: `${cdn}/${heroVideoPath}.mp4`, // use a compressed file (under ~4 MB) for best speed
     poster: `${cdn}/so_0,w_1600,c_limit,q_auto,f_jpg/${heroVideoPath}.jpg`,
   },
 };

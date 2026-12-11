@@ -1,10 +1,9 @@
 ---
-import Reveal from "./Reveal";
 import { site, contactHref } from "../data/site";
 const { work, projects } = site;
 ---
 <section id="solutions" class="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
-  <Reveal client:visible>
+  <div data-reveal-group>
     <div data-reveal-item class="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-end">
       <h2 class="display text-4xl sm:text-6xl">{work.heading}</h2>
       <p class="max-w-md text-lg leading-relaxed text-mute lg:justify-self-end">{work.intro}</p>
@@ -20,5 +19,5 @@ const { work, projects } = site;
         </article>
       ))}
     </div>
-  </Reveal>
+  </div>
 </section>

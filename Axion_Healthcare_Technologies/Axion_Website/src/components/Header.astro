@@ -3,7 +3,7 @@ import Logo from "./Logo.astro";
 import { site, contactHref } from "../data/site";
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
-<header data-site-header class="sticky top-0 z-40 border-b border-transparent transition-[background-color,border-color,backdrop-filter] duration-300 data-[scrolled=true]:border-line data-[scrolled=true]:bg-paper/85 data-[scrolled=true]:backdrop-blur-xl">
+<header data-site-header data-over-hero={path === "/" ? "" : undefined} class="sticky top-0 z-40 border-b border-transparent transition-[background-color,border-color,backdrop-filter] duration-300 data-[scrolled=true]:border-line data-[scrolled=true]:bg-paper/85 data-[scrolled=true]:backdrop-blur-xl">
   <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-8 sm:py-5">
     <Logo />
 
@@ -49,6 +49,7 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 </header>
 
 <script>
+  const onReady = (f: () => void) => (document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", f) : f());
   const q = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel);
 
   function setMenu(open: boolean) {
@@ -72,7 +73,7 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
   }
 
   // The header is re-rendered on every client-side navigation, so bind its own elements each time.
-  document.addEventListener("astro:page-load", () => {
+  onReady(() => {
     const btn = q<HTMLButtonElement>("[data-menu-button]");
     const panel = q("[data-menu-panel]");
     syncScrolled();

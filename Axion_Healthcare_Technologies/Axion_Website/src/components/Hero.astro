@@ -5,14 +5,10 @@ const { hero } = site;
 const v = media.heroVideo;
 ---
 <section class="on-dark hero-dark relative isolate flex min-h-[calc(100svh-4.5rem)] flex-col justify-center overflow-hidden bg-marine text-white" style={`background-image:url(${v.poster});background-size:cover;background-position:center;`}>
-  <!-- Background video: muted, looped, paused when off-screen; poster shows until it plays -->
-  <video data-hero-video class="hero-video absolute inset-0 -z-20 h-full w-full object-cover opacity-0 transition-opacity duration-[1400ms]" autoplay muted loop playsinline preload="metadata" poster={v.poster} aria-hidden="true" tabindex="-1">
-    <source src={v.webm} type="video/webm" />
-    <source src={v.mp4} type="video/mp4" />
-    <source src={v.original} type="video/mp4" />
-  </video>
+  <!-- Background video: loads after the page is painted, desktop only, paused off-screen. Poster shows meanwhile. -->
+  <video data-hero-video data-src={v.src} class="hero-video absolute inset-0 -z-20 h-full w-full object-cover opacity-0 transition-opacity duration-[1200ms]" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>
   <!-- Legibility: navy veil, left-weighted so the headline always reads -->
-  <div aria-hidden="true" class="absolute inset-0 -z-10" style="background: linear-gradient(90deg, rgba(6,26,68,.92) 0%, rgba(6,26,68,.78) 45%, rgba(6,26,68,.5) 100%), linear-gradient(0deg, rgba(6,26,68,.85) 0%, transparent 35%);"></div>
+  <div aria-hidden="true" class="absolute inset-0 -z-10" style="background: linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px) 0 0 / 25% 100%, linear-gradient(180deg, rgba(6,26,68,.72), transparent 24%), radial-gradient(60% 70% at 88% 0%, rgba(35,151,255,.22), transparent 60%), linear-gradient(90deg, rgba(6,26,68,.92) 0%, rgba(6,26,68,.78) 45%, rgba(6,26,68,.5) 100%), linear-gradient(0deg, rgba(6,26,68,.85) 0%, transparent 35%);"></div>
 
   <div class="mx-auto w-full max-w-7xl px-5 pb-32 pt-14 sm:px-8 sm:pb-44 sm:pt-24">
     <h1 class="display text-[clamp(2.9rem,7.4vw,6.4rem)] leading-[0.98]">
@@ -31,18 +27,24 @@ const v = media.heroVideo;
       <span class="truncate text-mute transition-colors group-hover:text-ink">{hero.proof.label}</span>
     </a>
   </div>
+  <div class="scroll-cue" aria-hidden="true"><i></i></div>
 </section>
 
 <script>
-  // Start playback reliably, fade in once frames are ready, pause when the hero leaves the screen.
-  document.addEventListener("astro:page-load", () => {
+  const onReady = (f: () => void) => (document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", f) : f());
+  onReady(() => {
     const v = document.querySelector<HTMLVideoElement>("[data-hero-video]");
-    if (!v) return;
-    v.muted = true;
-    const ready = () => { v.style.opacity = "1"; };
-    if (v.readyState >= 3) ready(); else v.addEventListener("canplay", ready, { once: true });
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { v.pause(); v.remove(); return; }
-    v.play().catch(() => {});
-    new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: 0.05 }).observe(v);
+    if (!v || v.dataset.on) return;
+    const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || matchMedia("(max-width: 767px)").matches || nav.connection?.saveData) { v.remove(); return; }
+    v.dataset.on = "1";
+    const start = () => {
+      v.src = v.dataset.src!; v.muted = true;
+      v.addEventListener("canplay", () => { v.style.opacity = "1"; v.play().catch(() => {}); }, { once: true });
+      v.load();
+      new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.05 }).observe(v);
+    };
+    const go = () => ("requestIdleCallback" in window ? (window as any).requestIdleCallback(start, { timeout: 2500 }) : setTimeout(start, 800));
+    if (document.readyState === "complete") go(); else addEventListener("load", go, { once: true });
   });
 </script>

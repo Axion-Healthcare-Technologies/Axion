@@ -2,7 +2,6 @@
 import Base from "../layouts/Base.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import Reveal from "../components/Reveal";
 import FinalCta from "../components/FinalCta.astro";
 import ContactButton from "../components/ContactButton.astro";
 import Slant from "../components/Slant.astro";
@@ -37,14 +36,14 @@ const a = site.about;
 
     <section class="on-dark cut-top relative bg-marine text-white">
       <div class="mx-auto max-w-7xl px-5 pb-24 pt-32 sm:px-8 sm:pb-32 sm:pt-44">
-        <Reveal client:visible className="grid gap-14 md:grid-cols-2 md:gap-0">
+        <div data-reveal-group class="grid gap-14 md:grid-cols-2 md:gap-0">
           {[a.mission.mission, a.mission.vision].map((m, i) => (
             <div data-reveal-item class:list={[i === 0 ? "md:border-r md:border-white/15 md:pr-16" : "md:pl-16"]}>
               <h2 class="text-sm font-medium text-bright">{m.title}</h2>
               <p class="display mt-5 text-2xl leading-snug text-white sm:text-[2.4rem]">{m.text}</p>
             </div>
           ))}
-        </Reveal>
+        </div>
       </div>
     </section>
 

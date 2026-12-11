@@ -1,11 +1,10 @@
 ---
-import Reveal from "./Reveal";
 import { site } from "../data/site";
 const { why } = site;
 ---
 <section class="bg-ice/70">
   <div class="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
-    <Reveal client:visible>
+    <div data-reveal-group>
       <h2 data-reveal-item class="display max-w-3xl text-4xl sm:text-6xl">{why.heading}</h2>
       <dl class="mt-16 grid gap-x-14 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
         {why.items.map((w) => (
@@ -15,6 +14,6 @@ const { why } = site;
           </div>
         ))}
       </dl>
-    </Reveal>
+    </div>
   </div>
 </section>

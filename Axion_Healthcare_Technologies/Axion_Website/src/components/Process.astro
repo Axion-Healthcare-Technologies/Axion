@@ -1,11 +1,10 @@
 ---
-import Reveal from "./Reveal";
 import { site } from "../data/site";
 const { process: p } = site;
 ---
 <section>
   <div class="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
-    <Reveal client:visible>
+    <div data-reveal-group>
       <h2 data-reveal-item class="display text-4xl sm:text-6xl">{p.heading}</h2>
       <!-- A real sequence, so numbered, on one continuous line -->
       <ol class="mt-16 grid gap-12 md:grid-cols-4 md:gap-8">
@@ -17,6 +16,6 @@ const { process: p } = site;
           </li>
         ))}
       </ol>
-    </Reveal>
+    </div>
   </div>
 </section>
