@@ -1,0 +1,75 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import FinalCta from "../components/FinalCta.astro";
+import ContactButton from "../components/ContactButton.astro";
+import Slant from "../components/Slant.astro";
+import { site } from "../data/site";
+const a = site.about;
+---
+<Base title={a.seo.title} description={a.seo.description}>
+  <Header />
+  <main id="main">
+    <section class="relative isolate overflow-hidden">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 -z-10 w-full opacity-40 sm:w-[55%] sm:opacity-100">
+        <Slant class="h-full w-full text-accent/25" count={16} />
+      </div>
+      <div class="mx-auto max-w-7xl px-5 pb-20 pt-14 sm:px-8 sm:pb-28 sm:pt-24">
+        <h1 class="display text-[clamp(2.6rem,7vw,6rem)] leading-[0.98]">
+          {a.heading.map((l, i) => (
+            <span class="block overflow-hidden pb-[0.1em]"><span class="rise block" style={`animation-delay:${i * 120}ms`}>{l}</span></span>
+          ))}
+        </h1>
+        <p class="settle mt-9 max-w-xl text-lg leading-relaxed text-mute sm:text-xl">{a.intro}</p>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-5 pb-24 sm:px-8 sm:pb-32">
+      <div class="grid gap-10 border-t border-line pt-16 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-16">
+        <h2 class="display text-3xl sm:text-5xl">{a.story.heading}</h2>
+        <div class="max-w-xl space-y-5 text-lg leading-relaxed text-mute">
+          {a.story.text.map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="on-dark cut-top relative bg-marine text-white">
+      <div class="mx-auto max-w-7xl px-5 pb-24 pt-32 sm:px-8 sm:pb-32 sm:pt-44">
+        <div data-reveal-group class="grid gap-14 md:grid-cols-2 md:gap-0">
+          {[a.mission.mission, a.mission.vision].map((m, i) => (
+            <div data-reveal-item class:list={[i === 0 ? "md:border-r md:border-white/15 md:pr-16" : "md:pl-16"]}>
+              <h2 class="text-sm font-medium text-bright">{m.title}</h2>
+              <p class="display mt-5 text-2xl leading-snug text-white sm:text-[2.4rem]">{m.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
+      <h2 class="display text-3xl sm:text-5xl">{a.values.heading}</h2>
+      <dl class="mt-14 grid gap-x-14 gap-y-12 sm:grid-cols-2">
+        {a.values.items.map((v) => (
+          <div class="border-t border-ink/25 pt-6">
+            <dt class="display text-2xl">{v.title}</dt>
+            <dd class="mt-3 max-w-md leading-relaxed text-mute">{v.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="border-y border-line bg-white">
+      <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24">
+        <h2 class="display text-3xl sm:text-4xl">{a.serve.heading}</h2>
+        <ul class="mt-10 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+          {a.serve.items.map((s) => <li class="bg-white px-6 py-5 text-[15px] font-medium">{s}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <FinalCta content={a.cta} />
+  </main>
+  <Footer />
+  <ContactButton variant="floating" />
+</Base>

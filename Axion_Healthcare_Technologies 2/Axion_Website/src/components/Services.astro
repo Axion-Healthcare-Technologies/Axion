@@ -1,0 +1,19 @@
+---
+import { site } from "../data/site";
+const { services } = site;
+---
+<section class="border-y border-line bg-white">
+  <div class="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
+    <div data-reveal-group class="grid gap-12 lg:grid-cols-[1fr_1.7fr] lg:gap-20">
+      <h2 data-reveal-item class="display text-4xl sm:text-6xl lg:sticky lg:top-28 lg:self-start">{services.heading}</h2>
+      <ul class="divide-y divide-line border-y border-line">
+        {services.items.map((s) => (
+          <li data-reveal-item class="grid gap-2 py-7 sm:grid-cols-[1fr_1.35fr] sm:gap-10">
+            <h3 class="display text-[1.35rem] leading-snug">{s.title}</h3>
+            <p class="text-[15px] leading-relaxed text-mute">{s.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

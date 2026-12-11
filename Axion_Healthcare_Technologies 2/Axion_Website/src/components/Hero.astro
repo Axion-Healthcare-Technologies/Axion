@@ -1,0 +1,50 @@
+---
+import ContactButton from "./ContactButton.astro";
+import { site, media } from "../data/site";
+const { hero } = site;
+const v = media.heroVideo;
+---
+<section class="on-dark hero-dark relative isolate flex min-h-[calc(100svh-4.5rem)] flex-col justify-center overflow-hidden bg-marine text-white" style={`background-image:url(${v.poster});background-size:cover;background-position:center;`}>
+  <!-- Background video: loads after the page is painted, desktop only, paused off-screen. Poster shows meanwhile. -->
+  <video data-hero-video data-src={v.src} class="hero-video absolute inset-0 -z-20 h-full w-full object-cover opacity-0 transition-opacity duration-[1200ms]" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>
+  <!-- Legibility: navy veil, left-weighted so the headline always reads -->
+  <div aria-hidden="true" class="absolute inset-0 -z-10" style="background: linear-gradient(90deg, rgba(6,26,68,.92) 0%, rgba(6,26,68,.78) 45%, rgba(6,26,68,.5) 100%), linear-gradient(0deg, rgba(6,26,68,.85) 0%, transparent 35%);"></div>
+
+  <div class="mx-auto w-full max-w-7xl px-5 pb-32 pt-14 sm:px-8 sm:pb-44 sm:pt-24">
+    <h1 class="display text-[clamp(2.9rem,7.4vw,6.4rem)] leading-[0.98]">
+      {hero.lines.map((l, i) => (
+        <span class="block overflow-hidden pb-[0.1em]"><span class="rise block" style={`animation-delay:${i * 120}ms`}>{l}</span></span>
+      ))}
+    </h1>
+    <p class="settle mt-9 max-w-[34rem] text-lg leading-relaxed text-mute sm:text-xl">{hero.text}</p>
+    <div class="settle mt-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
+      <ContactButton variant="light" label={hero.primary} />
+      <a href="#solutions" class="text-[15px] font-semibold underline decoration-ink/25 underline-offset-[10px] transition-colors hover:text-accent hover:decoration-accent">{hero.secondary}</a>
+    </div>
+
+    <a href={hero.proof.href} class="settle group mt-16 flex items-center gap-4 border-t border-line pt-6 text-sm sm:mt-24">
+      <span class="flex shrink-0 items-center gap-2 font-semibold text-accent"><span class="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"></span>{hero.proof.prefix}</span>
+      <span class="truncate text-mute transition-colors group-hover:text-ink">{hero.proof.label}</span>
+    </a>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><i></i></div>
+</section>
+
+<script>
+  const onReady = (f: () => void) => (document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", f) : f());
+  onReady(() => {
+    const v = document.querySelector<HTMLVideoElement>("[data-hero-video]");
+    if (!v || v.dataset.on) return;
+    const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || matchMedia("(max-width: 767px)").matches || nav.connection?.saveData) { v.remove(); return; }
+    v.dataset.on = "1";
+    const start = () => {
+      v.src = v.dataset.src!; v.muted = true;
+      v.addEventListener("canplay", () => { v.style.opacity = "1"; v.play().catch(() => {}); }, { once: true });
+      v.load();
+      new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.05 }).observe(v);
+    };
+    const go = () => ("requestIdleCallback" in window ? (window as any).requestIdleCallback(start, { timeout: 2500 }) : setTimeout(start, 800));
+    if (document.readyState === "complete") go(); else addEventListener("load", go, { once: true });
+  });
+</script>

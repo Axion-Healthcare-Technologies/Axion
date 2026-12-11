@@ -1,0 +1,21 @@
+---
+import { site } from "../data/site";
+const { process: p } = site;
+---
+<section>
+  <div class="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
+    <div data-reveal-group>
+      <h2 data-reveal-item class="display text-4xl sm:text-6xl">{p.heading}</h2>
+      <!-- A real sequence, so numbered, on one continuous line -->
+      <ol class="mt-16 grid gap-12 md:grid-cols-4 md:gap-8">
+        {p.steps.map((s, i) => (
+          <li data-reveal-item class="relative border-t border-line pt-8 before:absolute before:-top-[5px] before:left-0 before:h-2.5 before:w-2.5 before:rounded-full before:bg-accent">
+            <span class="display text-lg text-accent">0{i + 1}</span>
+            <h3 class="display mt-3 text-[1.7rem]">{s.title}</h3>
+            <p class="mt-3 max-w-[16rem] text-[15px] leading-relaxed text-mute">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

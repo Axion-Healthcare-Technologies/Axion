@@ -1,0 +1,23 @@
+---
+import { site, contactHref } from "../data/site";
+const { work, projects } = site;
+---
+<section id="solutions" class="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
+  <div data-reveal-group>
+    <div data-reveal-item class="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+      <h2 class="display text-4xl sm:text-6xl">{work.heading}</h2>
+      <p class="max-w-md text-lg leading-relaxed text-mute lg:justify-self-end">{work.intro}</p>
+    </div>
+    <!-- One framed grid; 1px gaps over a line-coloured base draw the dividers -->
+    <div data-reveal-item class="mt-14 grid gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-2">
+      {projects.map((p) => (
+        <article data-spot class="group flex flex-col bg-white p-8 transition-colors duration-300 hover:bg-ice/60 sm:p-12">
+          <h3 class="display text-2xl sm:text-[1.9rem]">{p.name}</h3>
+          <p class="mt-4 max-w-md text-[15px] leading-relaxed text-mute">{p.desc}</p>
+          <ul class="mt-6 flex flex-wrap gap-2">{p.tags.map((t) => <li class="rounded bg-ice px-2.5 py-1 text-xs font-medium text-ink/75">{t}</li>)}</ul>
+          <a href={contactHref} class="mt-auto self-start pt-9 text-sm font-semibold text-accent underline decoration-accent/30 underline-offset-[8px] transition-colors hover:decoration-accent">{work.cta}</a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

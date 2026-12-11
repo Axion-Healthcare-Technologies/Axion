@@ -1,0 +1,113 @@
+---
+import "../styles/global.css";
+import "@fontsource-variable/hanken-grotesk";
+import "@fontsource-variable/newsreader/wght.css";
+import hkLatin from "@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url";
+import nrLatin from "@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url";
+import { site } from "../data/site";
+
+interface Props { title?: string; description?: string }
+const { title = site.seo.title, description = site.seo.description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL("/og.jpg", Astro.site).href;
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: site.brand,
+  url: site.url,
+  email: site.contact.email,
+  ...(site.contact.phone ? { telephone: site.contact.phone } : {}),
+  description,
+  image: ogImage,
+  logo: new URL("/favicon.png", Astro.site).href,
+  knowsAbout: ["Healthcare software", "Hospital management systems", "Telehealth", "Health data analytics"],
+  sameAs: [site.social.linkedin, site.social.facebook].filter(Boolean),
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.brand} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#F8FAFD" />
+    <link rel="preload" href={hkLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={nrLatin} as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+    <script is:inline>document.documentElement.classList.add("js");</script>
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </head>
+  <body>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-white focus:px-4 focus:py-2">Skip to content</a>
+    <div id="scroll-bar" aria-hidden="true"></div>
+    <slot />
+    <script is:inline>
+      // Fail-safe: if the reveal animation ever fails to start, show the content anyway after 2.5s.
+      (function () {
+        var els = document.querySelectorAll("[data-reveal-item]");
+        function show(e) { e.style.opacity = 1; e.style.transform = "none"; }
+        if (!("IntersectionObserver" in window)) { els.forEach(show); return; }
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (x) {
+            if (!x.isIntersecting) return;
+            io.unobserve(x.target);
+            setTimeout(function () { if (getComputedStyle(x.target).opacity === "0") show(x.target); }, 2500);
+          });
+        });
+        els.forEach(function (e) { io.observe(e); });
+      })();
+    </script>
+    <script>
+  const onReady = (f: () => void) => (document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", f) : f());
+      // Lightweight enhancements, no libraries: scroll progress, card spotlight, reveal-on-scroll.
+      let tick = false;
+      const onScroll = () => {
+        if (tick) return; tick = true;
+        requestAnimationFrame(() => {
+          const bar = document.getElementById("scroll-bar");
+          const max = document.documentElement.scrollHeight - innerHeight;
+          if (bar) bar.style.transform = `scaleX(${max > 0 ? Math.min(scrollY / max, 1) : 0})`;
+          tick = false;
+        });
+      };
+      addEventListener("scroll", onScroll, { passive: true });
+
+      if (matchMedia("(hover: hover)").matches) {
+        let busy = false, last: PointerEvent | null = null;
+        document.addEventListener("pointermove", (e) => {
+          last = e; if (busy) return; busy = true;
+          requestAnimationFrame(() => {
+            busy = false;
+            const el = (last?.target as HTMLElement | null)?.closest<HTMLElement>("[data-spot]");
+            if (!el || !last) return;
+            const r = el.getBoundingClientRect();
+            el.style.setProperty("--mx", `${last.clientX - r.left}px`); el.style.setProperty("--my", `${last.clientY - r.top}px`);
+          });
+        }, { passive: true });
+      }
+
+      onReady(() => {
+        onScroll();
+        const groups = document.querySelectorAll<HTMLElement>("[data-reveal-group]");
+        const items = (g: Element) => g.querySelectorAll<HTMLElement>("[data-reveal-item]");
+        if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) { groups.forEach((g) => items(g).forEach((i) => i.classList.add("is-in"))); return; }
+        const io = new IntersectionObserver((es) => es.forEach((e) => {
+          if (!e.isIntersecting) return; io.unobserve(e.target);
+          items(e.target).forEach((i, n) => { i.style.setProperty("--d", `${Math.min(n * 0.06, 0.6)}s`); i.classList.add("is-in"); });
+        }), { rootMargin: "0px 0px -10% 0px" });
+        groups.forEach((g) => io.observe(g));
+      });
+    </script>
+  </body>
+</html>
